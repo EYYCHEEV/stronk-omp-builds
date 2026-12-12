@@ -9,7 +9,7 @@ BUILDER_REPOSITORY = "EYYCHEEV/stronk-omp-builds"
 BINARY_NAME = "omp-darwin-arm64"
 MANIFEST_NAME = "build-manifest.json"
 
-TAG_PATTERN = re.compile(r"stronk-omp-[0-9]{8}T[0-9]{6}Z-[0-9]+")
+TAG_PATTERN = re.compile(r"(?:stronk-omp-[0-9]{8}T[0-9]{6}Z-[0-9]+|v[0-9]+\.[0-9]+\.[0-9]+-stronk\.[1-9][0-9]*)")
 COMMIT_PATTERN = re.compile(r"[0-9a-f]{40}")
 SHA256_PATTERN = re.compile(r"[0-9a-f]{64}")
 DISPATCH_ID_PATTERN = re.compile(r"[0-9a-f]{32}")

@@ -37,8 +37,14 @@ class SourcePinTests(unittest.TestCase):
                 with self.assertRaises(Refusal):
                     read_pins(source)
 
+    def test_accepts_stronk_coding_agent_versions(self):
+        for version in ("19.5.1", "19.5.1-stronk.1", "19.5.1-stronk.12"):
+            with self.subTest(version=version):
+                source = support.make_source(self.base / "s", version=version)
+                self.assertEqual(read_pins(source)["omp"], version)
+
     def test_refuses_a_bad_coding_agent_version(self):
-        for version in ("18.14", "v18.14.2", "18.14.2-beta.1", ""):
+        for version in ("18.14", "v18.14.2", "18.14.2-beta.1", "19.5.1-stronk.0", "19.5.1-stronk.", ""):
             with self.subTest(version=version):
                 source = support.make_source(self.base / "s", version=version)
                 with self.assertRaises(Refusal):
