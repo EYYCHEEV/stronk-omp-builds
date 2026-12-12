@@ -8,7 +8,7 @@ from pathlib import Path
 from common import Refusal
 
 PACKAGE_MANAGER = re.compile(r"bun@(?:>=)?([0-9]+\.[0-9]+\.[0-9]+)")
-OMP_VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
+OMP_VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(?:-stronk\.[1-9][0-9]*)?")
 RUST_CHANNEL = re.compile(r"nightly-[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]+\.[0-9]+\.[0-9]+")
 
 
@@ -36,7 +36,7 @@ def read_pins(source):
     agent_manifest = load_json(root / "packages" / "coding-agent" / "package.json")
     version = agent_manifest.get("version") if isinstance(agent_manifest, dict) else None
     if not isinstance(version, str) or OMP_VERSION.fullmatch(version) is None:
-        raise Refusal(f"coding-agent version {version!r} is not X.Y.Z")
+        raise Refusal(f"coding-agent version {version!r} is not X.Y.Z or X.Y.Z-stronk.N")
     return {"bun": manager_match.group(1), "rust": channel, "omp": version}
 
 

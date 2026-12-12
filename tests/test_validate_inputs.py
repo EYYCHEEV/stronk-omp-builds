@@ -32,6 +32,15 @@ class ValidateInputsTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(main(GOOD), 0)
 
+    def test_accepts_stronk_semver_release_tags(self):
+        for tag in ("v19.5.1-stronk.1", "v19.5.1-stronk.12"):
+            with self.subTest(tag=tag):
+                self.assertEqual(validate({**GOOD, "TAG": tag}), "release")
+        for bad_tag in ("v19.5.1", "v19.5.1-stronk.0", "v19.5.1-stronk.1; id", "19.5.1-stronk.1"):
+            with self.subTest(bad_tag=bad_tag):
+                with self.assertRaises(Refusal):
+                    validate({**GOOD, "TAG": bad_tag})
+
     def test_refuses_each_bad_input(self):
         bad = {
             "EVENT": "push",
